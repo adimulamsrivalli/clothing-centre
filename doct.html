@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Srivalli Clothing Store</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav {
+            background: #444;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product {
+            display: inline-block;
+            width: 250px;
+            margin: 15px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .product img {
+            width: 100%;
+        }
+
+        .btn {
+            background: black;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: green;
+        }
+
+        #cart {
+            background: white;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 Srivalli Clothing Store</h1>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Men</a>
+    <a href="#">Women</a>
+</nav>
+
+<div class="container">
+
+    <h2>Products</h2>
+
+    <div class="product">
+        <img src="https://via.placeholder.com/250">
+        <h3>Dress</h3>
+        <p>₹1000</p>
+        <button class="btn" onclick="addToCart('Dress',1000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://via.placeholder.com/250">
+        <h3>Shirt</h3>
+        <p>₹800</p>
+        <button class="btn" onclick="addToCart('Shirt',800)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://via.placeholder.com/250">
+        <h3>Jeans</h3>
+        <p>₹1200</p>
+        <button class="btn" onclick="addToCart('Jeans',1200)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div id="cart">
+    <h2>🛍️ Cart</h2>
+    <ul id="cartItems"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<script>
+    let total = 0;
+
+    function addToCart(name, price) {
+        let cartItems = document.getElementById("cartItems");
+
+        let li = document.createElement("li");
+        li.textContent = name + " - ₹" + price;
+
+        cartItems.appendChild(li);
+
+        total += price;
+        document.getElementById("total").textContent = total;
+    }
+</script>
+
+</body>
+</html>
